@@ -1,1 +1,219 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-mist: #eef2ef;
+  --color-fog: #e2e9e5;
+  --color-ink: #10231e;
+  --color-pine: #0c1f1b;
+  --color-pine2: #133029;
+  --color-moss: #45635b;
+  --color-teal: #0e7c66;
+  --color-tealdeep: #0a5a4a;
+  --color-tealsoft: #d9ebe3;
+  --color-pblue: #23577e;
+  --color-pbluesoft: #dde9f2;
+  --color-amber: #b7791f;
+  --color-ambersoft: #f4e7cd;
+  --color-rust: #b23a31;
+  --color-rustsoft: #f2ddd9;
+  --color-mint: #7fd6bf;
+  --color-gold: #e4b45b;
+  --color-linec: #c7d4ce;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-teal);
+  color: #eafff7;
+}
+
+/* ---------- ambient layers ---------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.wind-line {
+  stroke-dasharray: 5 11;
+  animation: dash-flow 26s linear infinite;
+}
+.wind-line.slow {
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -720;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .wind-line,
+  .float-soft,
+  .pulse-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- chat demo ---------- */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.bubble-in {
+  animation: bubble-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes vanish-out {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(3px);
+  }
+}
+.vanish-out {
+  animation: vanish-out 0.6s ease-in both;
+}
+
+/* ---------- scrollbars ---------- */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-linec);
+  border-radius: 999px;
+}
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-linec) transparent;
+}
+
+/* ---------- tables ---------- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.855rem;
+}
+.tbl th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-moss);
+  padding: 0.55rem 0.75rem;
+  border-bottom: 2px solid var(--color-ink);
+  white-space: nowrap;
+}
+.tbl td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-linec);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.tbl tr:last-child td {
+  border-bottom: none;
+}
+.tbl tbody tr {
+  transition: background-color 0.2s ease;
+}
+.tbl tbody tr:hover {
+  background-color: rgba(14, 124, 102, 0.06);
+}
+.tbl-dark th {
+  color: #9db8ae;
+  border-bottom-color: var(--color-mint);
+}
+.tbl-dark td {
+  border-bottom-color: rgba(127, 214, 191, 0.16);
+  color: #d9e8e1;
+}
+.tbl-dark tbody tr:hover {
+  background-color: rgba(127, 214, 191, 0.06);
+}
+
+/* code blocks */
+.codeblock {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+}
